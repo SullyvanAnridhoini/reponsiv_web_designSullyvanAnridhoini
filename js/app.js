@@ -12,7 +12,9 @@ if (form && feedback) {
 const favBtn = document.getElementById('fav-btn');
 if (favBtn) {
   favBtn.addEventListener('click', () => {
-    favBtn.textContent = favBtn.textContent === '★' ? '✓' : '★';
+    const on = favBtn.getAttribute('aria-pressed') !== 'true';
+    favBtn.setAttribute('aria-pressed', String(on));
+    favBtn.textContent = on ? '✓' : '★';
   });
 }
 
